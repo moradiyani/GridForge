@@ -1,0 +1,105 @@
+name: Bug report
+description: Report something that is broken or behaves unexpectedly.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve GridForge. Please search existing issues first.
+        For security problems, use the Security tab instead of a public issue.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behaviour and what you expected instead.
+      placeholder: "When I press Generate, ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal sequence that reliably shows the problem.
+      placeholder: |
+        1. Open the panel
+        2. Choose pattern ...
+        3. Set ...
+        4. See error
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: GridForge version
+      description: Shown on the release page or in the downloaded .ccx filename.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: photoshop-version
+    attributes:
+      label: Photoshop version
+      description: Help → About Photoshop (include Beta if applicable).
+      placeholder: "28.2.0 (Beta)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How did you install GridForge?
+      options:
+        - Double-clicked the .ccx
+        - Installed with UPIA
+        - Loaded through UXP Developer Tool
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: Panel settings
+      description: Pattern, shape, color mode, connector, area and seed, if relevant.
+      render: text
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or console output
+      description: Open the UXP Developer Tool console or paste any Photoshop error text.
+      render: shell
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here if they help explain the problem.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues for the same problem.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true

@@ -1,0 +1,61 @@
+name: Feature request
+description: Suggest a new pattern, shape, control or workflow improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Please explain the problem you want to solve, not only
+        the control you want added.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the workflow or limitation behind the request.
+      placeholder: "I often need ..., but currently ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should GridForge behave? Include sketches or references if useful.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds or other tools that solve this.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Layout / patterns
+        - Shapes / geometry
+        - Colors / styles
+        - Connectors
+        - Live sync
+        - Output / regions
+        - UI / accessibility
+        - Packaging / installation
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and discussions.
+          required: true
+        - label: This fits the scope of a procedural grid/pattern generator.
+          required: true

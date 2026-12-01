@@ -1,0 +1,11 @@
+# Normalize line endings for text files.
+* text=auto eol=lf
+
+# Binary assets must never be modified by Git.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ccx binary
+*.zip binary

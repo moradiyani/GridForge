@@ -1,0 +1,25 @@
+{
+  "name": "gridforge",
+  "version": "1.0.0",
+  "description": "Procedural grid studio for Adobe Photoshop — live canvas sync, region targeting and editable vector output.",
+  "author": "MOW",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node tools/test-logic.js && node tools/test-render.js && node tools/test-live.js",
+    "build": "node tools/build-ccx.js",
+    "release": "node tools/build-release.js"
+  },
+  "keywords": [
+    "photoshop",
+    "uxp",
+    "plugin",
+    "grid",
+    "pattern",
+    "generator",
+    "design"
+  ]
+}

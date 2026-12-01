@@ -1,0 +1,16 @@
+# GridForge donation options.
+#
+# This file controls the "Sponsor" button shown on the repository.
+# Donation details are intentionally left blank until a payment link exists.
+#
+# When a crypto address or donation page is ready, uncomment and fill in one or
+# more of the options below, then commit the change.
+#
+# github: [your-github-username]
+# patreon: your-patreon-name
+# ko_fi: your-kofi-name
+# open_collective: your-collective
+# custom: ["https://example.com/donate"]
+
+# Placeholder until a donation link is provided:
+custom: []

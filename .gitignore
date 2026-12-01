@@ -1,0 +1,19 @@
+# Build output
+dist/
+*.ccx
+*.zip
+
+# Dependencies (the project has none, but keep this for contributors)
+node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Local environment
+.env
+.env.*

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GridForge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo" id="logo"></div>
+        <div class="brand-text">
+          <div class="brand-name">GridForge</div>
+          <div class="brand-sub">Procedural grid studio</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="live-pill off" id="btn-live" role="button" tabindex="0" title="Toggle live preview">
+          <span class="live-dot"></span>
+          <span class="live-text" id="btn-live-text">Live off</span>
+        </div>
+        <div class="icon-btn" id="btn-shuffle" role="button" tabindex="0" title="Randomize seed and colors"></div>
+      </div>
+    </header>
+
+    <div class="tabs" id="tabs" role="tablist"></div>
+
+    <main id="content">
+      <section class="preview-card">
+        <div class="preview-head" id="preview-head" role="button" tabindex="0" aria-expanded="true">
+          <span class="preview-title">Live preview</span>
+          <span class="preview-meta" id="preview-meta">—</span>
+          <span class="preview-chev" id="preview-chev"></span>
+        </div>
+        <div class="preview-frame" id="preview-frame">
+          <div class="preview-svg" id="preview-svg"></div>
+        </div>
+        <div class="preview-foot">
+          <span class="chip" id="chip-doc">1080 × 1080 px</span>
+          <span class="chip" id="chip-seed">Seed 1284</span>
+          <span class="chip chip-accent" id="chip-shapes">0 shapes</span>
+        </div>
+      </section>
+
+      <div id="sections"></div>
+
+      <div class="footer-space"></div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="progress" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="btn-ghost" id="btn-reset" role="button" tabindex="0" title="Reset all settings"></div>
+      <div class="btn-primary" id="btn-generate" role="button" tabindex="0">
+        <span class="btn-ico" id="btn-generate-ico"></span>
+        <span class="btn-label" id="btn-generate-label">Generate grid</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/rng.js"></script>
+  <script src="js/color.js"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
