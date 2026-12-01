@@ -50,7 +50,12 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/*.ccx dist/SHA256SUMS.txt --clobber
+            # Replace assets from an earlier run; --clobber alone can race
+            # with an asset that is still being registered.
+            for asset in dist/*.ccx dist/SHA256SUMS.txt; do
+              gh release delete-asset "$TAG" "$(basename "$asset")" --yes >/dev/null 2>&1 || true
+            done
+            gh release upload "$TAG" dist/*.ccx dist/SHA256SUMS.txt
           else
             gh release create "$TAG" dist/*.ccx dist/SHA256SUMS.txt \
               --title "GridForge ${TAG#v}" \
