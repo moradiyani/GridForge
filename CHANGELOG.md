@@ -7,6 +7,23 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-01
+
+### Changed
+
+- Refreshed the panel theme: darker Photoshop-style surfaces, warm amber accent,
+  flat buttons and a more prominent live preview card.
+- Replaced the purple/blue palette with amber, sand and warm neutrals.
+- Removed the header randomize button; the live toggle now sits in a fixed-width
+  header box.
+- Refined sliders, tabs, icon boxes, switches and the Generate button with
+  flatter shapes and subtle depth.
+
+### Fixed
+
+- Release workflow now replaces existing assets before uploading, so re-runs do
+  not fail with “already exists”.
+
 ## [1.0.0] — 2026-12-01
 
 ### Added

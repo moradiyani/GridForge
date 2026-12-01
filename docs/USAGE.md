@@ -10,7 +10,7 @@ output, so what you see is what gets generated.
 | Area | Purpose |
 | --- | --- |
 | **Preview card** | Scaled SVG preview of the current composition |
-| **Header** | Live toggle, shuffle button |
+| **Header** | Boxed live toggle |
 | **Tabs** | Layout, Shape, Color, Connect, Output |
 | **Preview chips** | Canvas size, seed, and shape count |
 | **Footer** | Reset, progress bar, **Generate grid** |
@@ -20,11 +20,9 @@ room for longer control lists on small screens.
 
 ### Header controls
 
-- **Live pill** — toggles live canvas sync. States are `Live off`, `Syncing…`,
-  `Live`, and `Error`; the pill also shows a short error message when Photoshop
-  rejects an update.
-- **Dice button** — randomizes the seed, colors and some composition settings to
-  give you a fresh starting point.
+- **Live box** — fixed-width header control that toggles live canvas sync. States
+  are `Live off`, `Syncing…`, `Live`, and `Error`; the box also shows a short
+  error message when Photoshop rejects an update.
 - **Reset** — restores all settings to their defaults.
 
 ### Footer
@@ -190,7 +188,7 @@ multiple explorations organised in one document.
 
 ### Live preview
 
-The same toggle as the header pill. When on:
+The same toggle as the header box. When on:
 
 - **New doc** destination keeps a dedicated **GridForge Preview** document up to
   date.

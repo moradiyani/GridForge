@@ -34,7 +34,7 @@ archive root of the `.ccx`.
 
 Minimal panel shell:
 
-- header with brand, live pill and shuffle button
+- header with brand and the boxed live toggle
 - tab strip container
 - preview card (collapsible)
 - tab content container
@@ -189,7 +189,7 @@ Bootstrap and application logic:
 - builds the UI
 - schedules previews
 - reads Photoshop document size and selection
-- handles Generate, shuffle, reset, live toggle and toasts
+- handles Generate, reset, live toggle and toasts
 - keeps the header chips and preview meta up to date
 
 ## Live vs Generate

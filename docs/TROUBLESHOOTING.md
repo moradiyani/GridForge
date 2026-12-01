@@ -14,7 +14,7 @@ shape cap.
 - Install from a terminal with UPIA:
 
   ```powershell
-  & "C:\Program Files\Common Files\Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe" /install "C:\path\to\GridForge-1.0.0.ccx"
+  & "C:\Program Files\Common Files\Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe" /install "C:\path\to\GridForge-1.1.0.ccx"
   ```
 
   On macOS, use the path in [INSTALL.md](INSTALL.md#install-on-macos).
@@ -147,7 +147,7 @@ it.
 
 - Check the color mode: **Solid** intentionally uses one color.
 - **Gradient** needs two different colors.
-- **Random** uses the seed; press the dice button for a new palette.
+- **Random** uses the seed; change the seed field for a new palette.
 - Opacity below 100% can make shapes blend into the background.
 
 ### Shapes look thin or distorted

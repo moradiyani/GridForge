@@ -46,9 +46,9 @@ workflow. Each release includes a `SHA256SUMS.txt` file so downloads can be
 verified:
 
 ```powershell
-Get-FileHash .\GridForge-1.0.0.ccx -Algorithm SHA256
+Get-FileHash .\GridForge-1.1.0.ccx -Algorithm SHA256
 ```
 
 ```bash
-shasum -a 256 GridForge-1.0.0.ccx
+shasum -a 256 GridForge-1.1.0.ccx
 ```

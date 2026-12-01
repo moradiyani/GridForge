@@ -25,8 +25,8 @@
     },
     color: {
       mode: 'gradient',
-      c1: '#8B5CF6',
-      c2: '#22D3EE',
+      c1: '#E8A15C',
+      c2: '#F4D6B0',
       opacity: 100
     },
     connect: {
@@ -231,22 +231,6 @@
     }
   }
 
-  function shuffle() {
-    store.set('seed', Math.floor(Math.random() * 899999) + 100000);
-    var pals = [
-      ['#8B5CF6', '#22D3EE'],
-      ['#F472B6', '#F59E0B'],
-      ['#34D399', '#60A5FA'],
-      ['#FB7185', '#8B5CF6'],
-      ['#FBBF24', '#F472B6'],
-      ['#22D3EE', '#A3E635'],
-      ['#A78BFA', '#F0ABFC'],
-      ['#38BDF8', '#818CF8']
-    ];
-    var p = pals[Math.floor(Math.random() * pals.length)];
-    store.patch('color', { c1: p[0], c2: p[1] });
-  }
-
   function boot() {
     els = {
       previewSvg: $('preview-svg'),
@@ -265,7 +249,6 @@
     };
 
     $('logo').innerHTML = GF.Icons.svg('logo', 22);
-    $('btn-shuffle').innerHTML = GF.Icons.svg('dice', 16);
     $('btn-reset').innerHTML = GF.Icons.svg('reset', 15);
     $('btn-generate-ico').innerHTML = GF.Icons.svg('spark', 15);
     $('preview-chev').innerHTML = GF.Icons.svg('chevron', 14);
@@ -280,12 +263,10 @@
 
     GF.UI.buildTabs($('tabs'), $('sections'), store);
 
-    GF.UI.bindButton($('btn-shuffle'));
     GF.UI.bindButton($('btn-reset'));
     GF.UI.bindButton(els.btnGenerate);
     GF.UI.bindButton(els.livePill);
 
-    $('btn-shuffle').addEventListener('click', shuffle);
     $('btn-reset').addEventListener('click', function () {
       store.replace(DEFAULT_STATE);
       toast('Settings reset', 'ok');
@@ -347,7 +328,6 @@
   GF.App = {
     store: store,
     generate: generate,
-    shuffle: shuffle,
     readSelection: function (silent) { return syncSelectionRect(!!silent); }
   };
 })();

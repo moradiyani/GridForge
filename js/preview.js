@@ -70,7 +70,7 @@
       parts.push('<g>');
       for (y = 0; y < rows; y++) {
         for (x = 0; x < cols; x++) {
-          var shade = (x + y) % 2 === 0 ? '#1c1c24' : '#141419';
+          var shade = (x + y) % 2 === 0 ? '#1b1b1e' : '#121214';
           parts.push('<rect x="' + (x * cell) + '" y="' + (y * cell) + '" width="' + Math.min(cell, plan.W - x * cell) +
             '" height="' + Math.min(cell, plan.H - y * cell) + '" fill="' + shade + '"/>');
         }
@@ -90,7 +90,7 @@
         Math.abs(rg.w - plan.W) < 0.5 && Math.abs(rg.h - plan.H) < 0.5;
       if (!full) {
         parts.push('<rect x="' + n(rg.x) + '" y="' + n(rg.y) + '" width="' + n(rg.w) + '" height="' + n(rg.h) +
-          '" fill="none" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="' + n(Math.max(1, edge * 1.4)) +
+          '" fill="none" stroke="#e6a15c" stroke-opacity="0.65" stroke-width="' + n(Math.max(1, edge * 1.4)) +
           '" stroke-dasharray="' + n(Math.max(4, plan.W / 90)) + ' ' + n(Math.max(3, plan.W / 140)) + '"/>');
       }
     }

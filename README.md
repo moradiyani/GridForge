@@ -4,11 +4,11 @@
 
 GridForge generates geometric grids, patterns and scatter compositions entirely from scratch. Every dot, ring, star and connector is created as real, editable Photoshop content — no external images, no manual placement. Dial in a shape, a palette and a layout, watch the panel preview, then **Generate** or leave **Live** on and watch the grid draw itself on the Photoshop canvas as you edit.
 
-![Version](https://img.shields.io/badge/version-1.0.0-8b5cf6)
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Photoshop](https://img.shields.io/badge/Photoshop-24.0%2B-31a8ff)
-![UXP](https://img.shields.io/badge/UXP-Manifest%20v5-22d3ee)
-![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
+![Version](https://img.shields.io/badge/version-1.1.0-e6a15c)
+![License](https://img.shields.io/badge/license-MIT-6f6f78)
+![Photoshop](https://img.shields.io/badge/Photoshop-24.0%2B-e6a15c)
+![UXP](https://img.shields.io/badge/UXP-Manifest%20v5-5fd39a)
+![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-5fd39a)
 
 Tested against **Adobe Photoshop Beta 28.2** (2027). Works on Photoshop **24.0+** (UXP Manifest v5, API version 2).
 
@@ -63,7 +63,6 @@ Windows and macOS instructions, UPIA commands, checksum verification and uninsta
 
 Tips:
 
-- Press the **dice** button for a new seed and palette combination.
 - Keep the same **seed** to reproduce a composition exactly.
 - **Generate** pauses Live so the final vector layers are not covered by the preview.
 - Generation is capped at **1,200 items**; Live is capped lower (~450 shapes / 700 connectors) to stay smooth.
@@ -154,7 +153,7 @@ Releases are built by GitHub Actions when a `v*` tag is pushed:
 1. Update `version` in `manifest.json` and `package.json`.
 2. Update `CHANGELOG.md`.
 3. Run `npm test` and `npm run build`.
-4. `git tag v1.0.0 && git push origin v1.0.0`
+4. `git tag v1.1.0 && git push origin v1.1.0`
 
 The workflow runs the tests, builds `dist/GridForge-<version>.ccx`, writes `SHA256SUMS.txt`, and attaches both to the GitHub Release.
 

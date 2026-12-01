@@ -375,7 +375,7 @@
     return wrap;
   }
 
-  var PRESETS = ['#FFFFFF', '#0E1014', '#8B5CF6', '#22D3EE', '#F472B6', '#F59E0B', '#34D399', '#60A5FA'];
+  var PRESETS = ['#FFFFFF', '#0E1014', '#E8A15C', '#F4D6B0', '#F472B6', '#F59E0B', '#34D399', '#EF6A5A'];
 
   function colorField(spec, store) {
     var wrap = el('div', 'field');

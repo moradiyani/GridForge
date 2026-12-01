@@ -93,7 +93,7 @@ builds reproducible: rebuilding the same source produces identical bytes.
 ### Verify the package
 
 ```powershell
-Expand-Archive .\dist\GridForge-1.0.0.ccx "$env:TEMP\gridforge-check"
+Expand-Archive .\dist\GridForge-1.1.0.ccx "$env:TEMP\gridforge-check"
 Get-ChildItem "$env:TEMP\gridforge-check"
 ```
 
@@ -111,8 +111,8 @@ The release is triggered by a version tag:
 5. Create and push the tag:
 
    ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
+   git tag v1.1.0
+   git push origin v1.1.0
    ```
 
 GitHub Actions then:

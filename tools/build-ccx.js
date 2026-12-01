@@ -209,7 +209,11 @@ function writeZip(entries, destination) {
   end.writeUInt32LE(offset, 16);
   end.writeUInt16LE(0, 20); // comment length
 
-  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  /* Remove stale packages so dist/ never mixes versions. */
+  for (const name of fs.readdirSync(OUTPUT_DIR)) {
+    if (/^GridForge-.*\.ccx$/i.test(name)) fs.unlinkSync(path.join(OUTPUT_DIR, name));
+  }
   fs.writeFileSync(destination, Buffer.concat([...localParts, centralDirectory, end]));
 }
 

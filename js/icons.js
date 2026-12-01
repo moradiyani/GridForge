@@ -100,9 +100,9 @@
     bgClear: '<rect x="4" y="4" width="16" height="16" rx="2.4" fill="#1c1c24" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>' +
              '<path d="M4 4h8v8H4zM12 12h8v8h-8z" fill="#2c2c38"/>',
     bgDark: '<rect x="4" y="4" width="16" height="16" rx="2.4" fill="#14141a" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>' +
-            '<circle cx="9" cy="9" r="1.2" fill="#8b5cf6"/><circle cx="15" cy="15" r="1.2" fill="#22d3ee"/>',
+            '<circle cx="9" cy="9" r="1.2" fill="#e6a15c"/><circle cx="15" cy="15" r="1.2" fill="#f4d6b0"/>',
     bgCustom: '<rect x="4" y="4" width="16" height="16" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.4"/>' +
-              '<circle cx="9.2" cy="9.2" r="2" fill="#8b5cf6"/><circle cx="14.8" cy="14.8" r="2" fill="#22d3ee"/>',
+              '<circle cx="9.2" cy="9.2" r="2" fill="#e6a15c"/><circle cx="14.8" cy="14.8" r="2" fill="#f4d6b0"/>',
 
     /* ---------- connectors ---------- */
     connNone: '<circle cx="7" cy="7" r="2.2" ' + FILL + '/><circle cx="17" cy="17" r="2.2" ' + FILL + '/>' +
