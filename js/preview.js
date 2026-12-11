@@ -65,11 +65,11 @@
       /* Transparent documents read as a dark work surface with a faint
          diagonal hatch, instead of the usual high-contrast checkerboard. */
       parts.push('<rect x="0" y="0" width="' + plan.W + '" height="' + plan.H + '" fill="#0b0b0d"/>');
-      var gap = Math.max(10, Math.round(Math.min(plan.W, plan.H) / 70));
+      var gap = Math.max(10, Math.round(Math.min(plan.W, plan.H) / 18));
       var span = plan.W + plan.H;
       for (var hx = -plan.H; hx < span; hx += gap) {
         parts.push('<line x1="' + hx + '" y1="0" x2="' + (hx + plan.H) + '" y2="' + plan.H +
-          '" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>');
+          '" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>');
       }
     } else {
       parts.push('<rect x="0" y="0" width="' + plan.W + '" height="' + plan.H + '" fill="' + esc(plan.bgColor) + '"/>');

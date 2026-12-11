@@ -130,10 +130,10 @@
         ? ''
         : ' · area ' + region.w + '×' + region.h + ' at ' + region.x + ',' + region.y;
       els.meta.textContent = d.w + ' × ' + d.h + areaNote + ' · ' + plan.shapes.length + ' items' + (plan.truncated ? ' (capped)' : '');
-      els.chipDoc.textContent = d.w + ' × ' + d.h + ' px';
+      els.chipDoc.textContent = d.w + ' × ' + d.h + ' px · ' + ratioLabel(d.w, d.h);
       els.chipSeed.textContent = 'Seed ' + store.get('seed');
       els.chipShapes.textContent = plan.shapes.length + ' shapes' + (plan.truncated ? ' (capped)' : '');
-      if (els.stageBadge) els.stageBadge.textContent = 'fit · ' + ratioLabel(plan.W, plan.H);
+      if (els.stageBadge) els.stageBadge.textContent = ratioLabel(plan.W, plan.H);
     } catch (e) {
       console.error(e);
       els.previewSvg.innerHTML = '<div class="preview-empty">Preview error</div>';

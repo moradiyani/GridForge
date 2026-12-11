@@ -1,99 +1,121 @@
 /* ---------------------------------------------------------------------------
-   GridForge AE — CEP-only layer on top of the shared Obsidian Studio theme.
-   Here we can use what Chromium supports and UXP does not: backdrop blur,
-   masked conic rings, real filters. Everything degrades to the shared theme.
+   GridForge AE — Chromium-only glass layer on top of the shared theme.
+   Everything here degrades to the UXP-safe base if unsupported.
    --------------------------------------------------------------------------- */
 
-/* ---------------------------------------------------------------- AE chrome */
-.app-header,
-.app-footer {
-  background: rgba(14, 14, 17, 0.82);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
-  backdrop-filter: blur(18px) saturate(1.15);
+/* ----------------------------------------------------------------- glass UI */
+.app-header {
+  height: 66px;
+  background: rgba(13, 13, 18, 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
 }
 
-.app-header { height: 56px; }
+.app-footer {
+  background: rgba(10, 10, 14, 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+}
 
+/* A real glass card: translucent fill, blur behind it, bright inner rim. */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 18px; right: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  pointer-events: none;
+}
+
+.card { position: relative; }
+
+/* --------------------------------------------------------------- presets */
 .presets-bar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   flex: 0 0 auto;
-  padding: 8px 9px 3px;
-  background: linear-gradient(180deg, #0f0f12, #0c0c0e);
-  border-bottom: 1px solid var(--line);
+  padding: 10px 14px 0;
 }
 
 .presets-label {
   font-size: 8px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-faint);
-  margin-right: 8px;
+  margin: 0 10px 6px 2px;
 }
 
 .preset-chip {
-  height: 23px;
+  height: 30px;
   display: flex;
   align-items: center;
-  margin: 0 5px 4px 0;
-  padding: 0 9px;
-  border-radius: var(--r-sm);
+  margin: 0 6px 6px 0;
+  padding: 0 13px;
+  border-radius: var(--r-pill);
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, #17171d, #121216);
+  background: rgba(255, 255, 255, 0.045);
   color: var(--text-dim);
   font-size: 9.5px;
   cursor: pointer;
   user-select: none;
   position: relative;
   overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
-              transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+              background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 
 .preset-chip:hover {
   color: var(--accent-hi);
-  border-color: rgba(231, 165, 102, 0.38);
-  background: linear-gradient(180deg, #221c16, #16161b);
+  border-color: rgba(233, 168, 102, 0.3);
+  background: rgba(233, 168, 102, 0.12);
   transform: translateY(-1px);
 }
 .preset-chip:active { transform: scale(0.97); }
-.preset-chip:focus-visible { outline: 1px solid var(--accent-line); outline-offset: 1px; }
+.preset-chip:focus-visible { outline: 1px solid var(--accent-line); outline-offset: 2px; }
 
 .mini-color {
   flex: 0 0 auto;
-  width: 27px;
-  height: 25px;
+  width: 30px;
+  height: 30px;
   margin-left: 6px;
   padding: 0;
   border: 1px solid var(--line-2);
-  border-radius: var(--r-sm);
-  background: #0d0d10;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
   cursor: pointer;
+  overflow: hidden;
 }
 
-.mini-color::-webkit-color-swatch-wrapper { padding: 2px; }
-.mini-color::-webkit-color-swatch { border: none; border-radius: 3px; }
+.mini-color::-webkit-color-swatch-wrapper { padding: 3px; }
+.mini-color::-webkit-color-swatch { border: none; border-radius: 50%; }
 
 .btn-danger:hover {
-  color: #ffc3bb;
-  border-color: rgba(239, 111, 95, 0.5);
-  background: linear-gradient(180deg, rgba(239, 111, 95, 0.14), rgba(239, 111, 95, 0.05));
+  color: #ffcac2;
+  border-color: rgba(240, 121, 106, 0.48);
+  background: linear-gradient(180deg, rgba(240, 121, 106, 0.18), rgba(240, 121, 106, 0.06));
 }
 
 /* --------------------------------------------------------- chromatic edges */
-/* Replace the flat hairline with a masked conic ring so every hovered surface
-   gets a soft rainbow rim. Only the 1px border lights up; the fill is clear. */
+/* Replace the flat hairline with a masked conic ring: a soft rainbow rim that
+   follows the element's radius (pill, circle or card). */
 .spot-edge::after {
   top: 0; left: 0; right: auto; bottom: auto;
   width: 100%;
   height: 100%;
   border-radius: inherit;
   background: conic-gradient(from var(--ring-angle, 0deg),
-    rgba(255, 196, 107, 0), rgba(255, 196, 107, 0.85) 12%,
-    rgba(255, 126, 168, 0.8) 28%, rgba(255, 196, 107, 0) 42%,
-    rgba(123, 224, 176, 0) 52%, rgba(123, 224, 176, 0.75) 64%,
-    rgba(127, 216, 255, 0.8) 78%, rgba(255, 196, 107, 0) 92%);
+    rgba(255, 199, 116, 0), rgba(255, 199, 116, 0.85) 12%,
+    rgba(255, 138, 176, 0.8) 28%, rgba(255, 199, 116, 0) 42%,
+    rgba(134, 231, 185, 0) 52%, rgba(134, 231, 185, 0.7) 64%,
+    rgba(133, 219, 255, 0.8) 78%, rgba(255, 199, 116, 0) 92%);
   padding: 1px;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -107,7 +129,7 @@
 
 .spot-edge:hover::after {
   opacity: 0.9;
-  animation: gf-ring-spin 3.6s linear infinite;
+  animation: gf-ring-spin 3.8s linear infinite;
 }
 
 @keyframes gf-ring-spin {
@@ -115,43 +137,37 @@
   to { --ring-angle: 360deg; }
 }
 
-/* Chromium can animate custom properties registered with @property. */
 @property --ring-angle {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
 }
 
-/* Slightly wider, softer spotlight for larger surfaces. */
-.card::before,
-.preview-card > .stage-badge { }
-
 .spot::before {
-  background: radial-gradient(220px 220px at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.13),
-    rgba(255, 226, 196, 0.05) 36%,
-    transparent 70%);
+  background: radial-gradient(240px 240px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 228, 196, 0.05) 36%,
+    transparent 72%);
 }
 
-/* A soft chromatic bloom behind the hovered control (edges only, never fill). */
 .card:hover,
 .preview-card:hover {
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.13);
 }
 
 .card:hover {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.02),
-    0 10px 30px rgba(0, 0, 0, 0.35),
-    0 0 26px rgba(231, 165, 102, 0.05);
+    0 16px 36px rgba(0, 0, 0, 0.42),
+    0 0 30px rgba(233, 168, 102, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-/* Primary button keeps its amber fill; the sheen adds the rainbow glint. */
+/* Primary button: warm rim + sheen, no flat gradient stops. */
 .btn-primary:hover {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.62),
-    0 6px 24px rgba(231, 165, 102, 0.38),
-    0 0 26px rgba(255, 126, 168, 0.10);
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 16px 38px rgba(233, 168, 102, 0.42),
+    0 0 30px rgba(255, 138, 176, 0.10);
 }
 
 /* ------------------------------------------------------------- live status */
@@ -165,42 +181,33 @@
 
 /* ------------------------------------------------------------ AE viewport */
 .preview-frame {
-  height: 182px;
+  height: 196px;
   box-shadow:
-    inset 0 0 0 1px rgba(0, 0, 0, 0.75),
-    inset 0 16px 46px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.02),
-    0 0 34px rgba(231, 165, 102, 0.05);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.78),
+    inset 0 18px 50px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.025),
+    0 0 40px rgba(233, 168, 102, 0.06);
 }
 
 .stage-grid {
-  background-image:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(80% 80% at 50% 50%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000 34%, transparent 100%);
+  mask-image: radial-gradient(80% 80% at 50% 50%, #000 34%, transparent 100%);
 }
 
 .preview-svg > svg {
-  box-shadow:
-    0 22px 48px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 0 42px rgba(231, 165, 102, 0.08);
+  border-radius: 10px;
   transition: transform var(--t-slow) var(--ease), box-shadow var(--t-slow) var(--ease);
 }
 
 .preview-card:hover .preview-svg > svg {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow:
-    0 26px 56px rgba(0, 0, 0, 0.66),
-    0 0 0 1px rgba(255, 255, 255, 0.13),
-    0 0 54px rgba(231, 165, 102, 0.12);
+    0 32px 60px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.17),
+    0 0 60px rgba(233, 168, 102, 0.14);
 }
 
-/* ---------------------------------------------------- preview choreography */
-/* A slow light band drifts across the viewport, like a soft reflection on the
-   glass. Very low intensity so it never competes with the artwork. */
+/* A slow light band drifts across the viewport like a reflection on glass. */
 .stage::after {
   content: "";
   position: absolute;
@@ -208,9 +215,9 @@
   width: 38%;
   background: linear-gradient(105deg,
     transparent 0%,
-    rgba(255, 196, 107, 0.07) 34%,
-    rgba(255, 255, 255, 0.06) 50%,
-    rgba(255, 126, 168, 0.05) 64%,
+    rgba(255, 199, 116, 0.055) 34%,
+    rgba(255, 255, 255, 0.045) 50%,
+    rgba(255, 138, 176, 0.04) 64%,
     transparent 100%);
   transform: skewX(-12deg);
   animation: gf-stage-sweep 11s ease-in-out infinite;
@@ -224,6 +231,8 @@
   70% { opacity: 0; }
   100% { left: 120%; opacity: 0; }
 }
+
+/* ---------------------------------------------------- preview choreography */
 .gf-anim-fade, .gf-anim-scale, .gf-anim-pop,
 .gf-anim-slide, .gf-anim-rotate, .gf-anim-bounce {
   transform-box: fill-box;
@@ -267,15 +276,7 @@
   100% { opacity: 1; transform: scale(1); }
 }
 
-/* ---------------------------------------------------------- scroll polish */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.08));
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
-/* ------------------------------------------------------- reduced motion */
+/* ---------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .spot-edge:hover::after,
   .stage::after,

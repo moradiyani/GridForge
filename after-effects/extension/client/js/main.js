@@ -184,11 +184,11 @@
       var offCanvas = area !== 'canvas' && !(region.x === 0 && region.y === 0 && region.w === d.w && region.h === d.h);
       els.meta.textContent = d.w + ' × ' + d.h + ' · ' + plan.shapes.length + ' items' +
         (plan.truncated ? ' (capped)' : '') + (offCanvas ? ' · area ' + region.w + '×' + region.h + ' at ' + region.x + ',' + region.y : '');
-      els.chipDoc.textContent = d.w + ' × ' + d.h + ' px';
+      els.chipDoc.textContent = d.w + ' × ' + d.h + ' px · ' + ratioLabel(d.w, d.h);
       els.chipSeed.textContent = 'Seed ' + store.get('seed');
       els.chipShapes.textContent = plan.shapes.length + (plan.shapes.length === 1 ? ' shape' : ' shapes');
       if (plan.truncated) els.chipShapes.textContent += ' (max ' + GF.Plan.MAX_POINTS + ')';
-      if (els.stageBadge) els.stageBadge.textContent = 'fit · ' + ratioLabel(plan.W, plan.H);
+      if (els.stageBadge) els.stageBadge.textContent = ratioLabel(plan.W, plan.H);
     } catch (e) { /* preview is best-effort */ }
   }
 
