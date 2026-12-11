@@ -25,8 +25,8 @@
     },
     color: {
       mode: 'gradient',
-      c1: '#E8A15C',
-      c2: '#F4D6B0',
+      c1: '#8B7CF0',
+      c2: '#D9D4FF',
       opacity: 100
     },
     connect: {

@@ -25,8 +25,8 @@
     },
     color: {
       mode: 'gradient',
-      c1: '#E8A15C',
-      c2: '#F4D6B0',
+      c1: '#8B7CF0',
+      c2: '#D9D4FF',
       opacity: 100
     },
     motion: {
@@ -311,7 +311,7 @@
     poster: {
       layout: { pattern: 'grid', rows: 8, cols: 8, fit: true, margin: 90, jitter: 0, rotation: 0 },
       shape: { type: 'circle', style: 'outline', size: 44, sizeVar: 0, sizeRamp: 20, stroke: 3 },
-      color: { mode: 'gradient', c1: '#E8A15C', c2: '#F4D6B0', opacity: 100 },
+      color: { mode: 'gradient', c1: '#8B7CF0', c2: '#D9D4FF', opacity: 100 },
       connect: { mode: 'rows', width: 1, opacity: 35, drawOn: true },
       motion: { entrance: 'fade', duration: 0.7, delay: 0, staggerBy: 'index', stagger: 1.2, easing: 'easeout', loop: 'none', loopSpeed: 0.8, loopAmount: 0 },
       output: { target: 'new', preset: 'hd', width: 1920, height: 1080, bg: 'white', duration: 6, fps: 30 }
@@ -319,7 +319,7 @@
     ripple: {
       layout: { pattern: 'radial', rows: 4, cols: 16, margin: 70, jitter: 0, rotation: 0 },
       shape: { type: 'asterisk', style: 'fill', size: 34, sizeVar: 15, sizeRamp: 0 },
-      color: { mode: 'solid', c1: '#E8A15C', c2: '#F4D6B0', opacity: 100 },
+      color: { mode: 'solid', c1: '#8B7CF0', c2: '#D9D4FF', opacity: 100 },
       connect: { mode: 'none' },
       motion: { entrance: 'pop', duration: 0.55, delay: 0, staggerBy: 'distance', stagger: 1.6, easing: 'back', loop: 'pulse', loopSpeed: 0.9, loopAmount: 14 },
       output: { target: 'new', preset: '1080', width: 1080, height: 1080, bg: 'transparent', duration: 5, fps: 30 }
@@ -327,7 +327,7 @@
     float: {
       layout: { pattern: 'scatter', count: 140, margin: 60, jitter: 35, rotation: 0 },
       shape: { type: 'mixed', style: 'fill', size: 20, sizeVar: 60, sizeRamp: 0 },
-      color: { mode: 'random', c1: '#E8A15C', c2: '#F4D6B0', opacity: 75 },
+      color: { mode: 'random', c1: '#8B7CF0', c2: '#D9D4FF', opacity: 75 },
       connect: { mode: 'nearest', width: 0.75, opacity: 20, drawOn: false },
       motion: { entrance: 'slide', duration: 0.8, delay: 0, staggerBy: 'random', stagger: 1.4, easing: 'smooth', loop: 'float', loopSpeed: 0.7, loopAmount: 26 },
       output: { target: 'new', preset: '1080', width: 1080, height: 1080, bg: 'dark', duration: 6, fps: 30 }
@@ -335,7 +335,7 @@
     network: {
       layout: { pattern: 'hex', rows: 9, cols: 12, fit: true, margin: 80, jitter: 0, rotation: 0 },
       shape: { type: 'hexagon', style: 'outline', size: 40, sizeVar: 0, sizeRamp: 0, stroke: 2 },
-      color: { mode: 'gradient', c1: '#E8A15C', c2: '#F4D6B0', opacity: 100 },
+      color: { mode: 'gradient', c1: '#8B7CF0', c2: '#D9D4FF', opacity: 100 },
       connect: { mode: 'mesh', width: 1.5, opacity: 50, drawOn: true },
       motion: { entrance: 'fade', duration: 0.6, delay: 0, staggerBy: 'row', stagger: 1.0, easing: 'easeout', loop: 'breathe', loopSpeed: 0.5, loopAmount: 25 },
       output: { target: 'new', preset: 'hd', width: 1920, height: 1080, bg: 'transparent', duration: 6, fps: 30 }

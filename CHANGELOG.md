@@ -35,23 +35,20 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- **UI overhaul ("Obsidian Glass")** across both editions, following a dark
-  glass dashboard direction: translucent cards with bright inner rims, large
-  soft radii, pill-shaped tabs and controls, circular icon chips, wider
-  spacing, and one warm accent.
-- **Viewport preview**: dark bezel, measurement grid, corner brackets, floating
-  artboard with shadow, and a warm floor light. Transparent documents render
-  as a dark hatch instead of a checkerboard, and the Photoshop default
-  background is Dark so the panel opens on artwork rather than a white square.
-- **Spotlight interaction**: a cursor-following highlight on tabs, cards, icon
-  boxes, segments, chips, buttons and presets. Hovered surfaces also wake a
-  soft chromatic edge — a warm hairline in Photoshop, a masked rainbow ring in
-  After Effects.
-- Navigation uses a single rounded track with the active tab as a light glass
-  pill; presets are pills; the primary action is a glowing pill with a liquid
-  light sweep.
-- Sliders: thicker inset track, glowing fill with a slow sheen, and a thumb
-  that scales and blooms while dragging.
+- **UI matched to the dark glass dashboard reference**: near-black surfaces,
+  hairline borders, tightened metrics (38 px card headers, 28 px inputs, 46 px
+  icon tiles), circular icon chips, and an indigo primary with a green
+  secondary. Navigation is a flat tab row with a white circular icon for the
+  active tab; preview and sections sit in dark glass cards.
+- **Viewport preview**: framed stage with a measure grid, floating artboard and
+  a plain white rim. Transparent documents render as a dark hatch, and the
+  Photoshop default background is Dark so the panel opens on artwork.
+- **Spotlight interaction**: a small, neutral cursor-following highlight on
+  tabs, cards, icon tiles, chips, buttons and presets; hovered surfaces show a
+  simple white hairline. The rainbow edge treatment was removed.
+- Sliders use a 4 px track, indigo fill and a 12 px white thumb.
+- The default artwork palette is now indigo/violet so the panel and the
+  generated composition share one accent.
 - Added `js/fx.js` (shared pointer feedback) and `tools/sync-ae-styles.js` so
   the After Effects stylesheet is generated from the same base theme.
 
