@@ -241,8 +241,9 @@ extension/
     js/CSInterface.js      Minimal CEP bridge (evalScript only)
     js/main.js             State, presets, preview scheduling, host calls, live sync
     js/ui.js               Store + schema-driven controls (6 tabs)
+    js/fx.js               Cursor spotlight + chromatic edge feedback
     js/plan.js             State -> AE layer plan (delays, local points, connectors)
-    js/preview.js          SVG preview with entrance choreography
+    js/preview.js          SVG preview with one-shot entrance choreography
     js/{rng,color,layout,shapes,icons}.js   Shared engines (also used by the PS plugin)
   host/gridforge.jsx       ExtendScript host: shape layers, keyframes, trim, undo groups
 installers/                Install-GridForgeAE.ps1 / install-gridforgeae.sh / INSTALL.txt
@@ -251,6 +252,7 @@ installers/                Install-GridForgeAE.ps1 / install-gridforgeae.sh / IN
 Build and test (from the repository root):
 
 ```powershell
+node tools/sync-ae-styles.js   # regenerate the AE stylesheet from the shared theme
 npm run build:ae          # dist/GridForgeAE-<version>.zip
 npm test                  # includes AE logic tests (tools/test-ae-logic.js)
 npm run test:ae-live      # REAL After Effects run: generates a comp headlessly

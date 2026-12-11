@@ -160,11 +160,25 @@
   }
 
   /* ---------------------------------------------------------------- preview */
+  function ratioLabel(w, h) {
+    var a = Math.max(1, Math.round(w)), b = Math.max(1, Math.round(h));
+    var x = a, y = b;
+    while (y) { var t = y; y = x % y; x = t; }
+    var gw = Math.round(a / x), gh = Math.round(b / x);
+    if (gw > 21 || gh > 21) return (a / b).toFixed(2) + ':1';
+    return gw + ':' + gh;
+  }
+
+  var prevMotionSig = null;
+
   function updatePreview() {
     try {
       var d = dims();
       var plan = buildCurrentPlan();
-      GF.Preview.render(els.previewSvg, plan);
+      var motionSig = JSON.stringify(store.state().motion);
+      var animate = prevMotionSig === null || motionSig !== prevMotionSig;
+      prevMotionSig = motionSig;
+      GF.Preview.render(els.previewSvg, plan, animate);
       var area = store.get('output.area') || 'canvas';
       var region = plan.region;
       var offCanvas = area !== 'canvas' && !(region.x === 0 && region.y === 0 && region.w === d.w && region.h === d.h);
@@ -174,6 +188,7 @@
       els.chipSeed.textContent = 'Seed ' + store.get('seed');
       els.chipShapes.textContent = plan.shapes.length + (plan.shapes.length === 1 ? ' shape' : ' shapes');
       if (plan.truncated) els.chipShapes.textContent += ' (max ' + GF.Plan.MAX_POINTS + ')';
+      if (els.stageBadge) els.stageBadge.textContent = 'fit · ' + ratioLabel(plan.W, plan.H);
     } catch (e) { /* preview is best-effort */ }
   }
 
@@ -345,6 +360,7 @@
       chipDoc: $('chip-doc'),
       chipSeed: $('chip-seed'),
       chipShapes: $('chip-shapes'),
+      stageBadge: $('stage-badge'),
       toast: $('toast'),
       btnGenerate: $('btn-generate'),
       label: $('btn-generate-label'),

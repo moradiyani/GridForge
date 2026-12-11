@@ -16,7 +16,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <div class="live-pill off" id="btn-live" role="button" tabindex="0" title="Toggle live preview">
+        <div class="live-pill off" id="btn-live" role="button" tabindex="0" aria-pressed="false" title="Toggle live preview">
           <span class="live-dot"></span>
           <span class="live-text" id="btn-live-text">Live off</span>
         </div>
@@ -33,7 +33,16 @@
           <span class="preview-chev" id="preview-chev"></span>
         </div>
         <div class="preview-frame" id="preview-frame">
-          <div class="preview-svg" id="preview-svg"></div>
+          <div class="stage">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="preview-svg" id="preview-svg"></div>
+            <div class="stage-vignette" aria-hidden="true"></div>
+            <span class="stage-corner tl" aria-hidden="true"></span>
+            <span class="stage-corner tr" aria-hidden="true"></span>
+            <span class="stage-corner bl" aria-hidden="true"></span>
+            <span class="stage-corner br" aria-hidden="true"></span>
+            <span class="stage-badge" id="stage-badge">fit</span>
+          </div>
         </div>
         <div class="preview-foot">
           <span class="chip" id="chip-doc">1080 × 1080 px</span>
@@ -69,6 +78,7 @@
   <script src="js/render.js"></script>
   <script src="js/live.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/fx.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

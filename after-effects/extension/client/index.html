@@ -41,7 +41,16 @@
           <span class="preview-chev" id="preview-chev"></span>
         </div>
         <div class="preview-frame" id="preview-frame">
-          <div class="preview-svg" id="preview-svg"></div>
+          <div class="stage">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="preview-svg" id="preview-svg"></div>
+            <div class="stage-vignette" aria-hidden="true"></div>
+            <span class="stage-corner tl" aria-hidden="true"></span>
+            <span class="stage-corner tr" aria-hidden="true"></span>
+            <span class="stage-corner bl" aria-hidden="true"></span>
+            <span class="stage-corner br" aria-hidden="true"></span>
+            <span class="stage-badge" id="stage-badge">fit</span>
+          </div>
         </div>
         <div class="preview-foot">
           <span class="chip" id="chip-doc">1920 × 1080 px</span>
@@ -77,6 +86,7 @@
   <script src="js/plan.js"></script>
   <script src="js/preview.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/fx.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

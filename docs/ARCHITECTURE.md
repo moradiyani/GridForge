@@ -141,6 +141,22 @@ Serializes the plan into an inline SVG string. It uses the same coordinates and
 geometry as the renderer, scaled to the preview frame. This is deliberately a
 separate renderer from Photoshop; it never touches the document.
 
+The frame is a viewport, not a flat thumbnail: `index.html` layers a measurement
+grid, corner brackets, a vignette and a ratio badge around the SVG, and the
+artboard paints its own floating shadow (`styles.css`). Transparent documents
+get a dark diagonal hatch instead of a checkerboard, so the artwork stays the
+brightest thing on screen.
+
+### `js/fx.js`
+
+Pointer feedback shared by both editions. It adds a `.spot` class to interactive
+surfaces and writes `--mx` / `--my` custom properties while the pointer moves
+inside them; CSS renders the light with a radial gradient, so no element moves or
+resizes. Surfaces that do not already use `::after` also get `.spot-edge`, a
+one-pixel chromatic hairline in the Photoshop build and a masked conic ring in
+the After Effects build (Chromium). A single `MutationObserver` binds controls
+that the schema renders later. Touch devices skip all of it.
+
 ### `js/render.js`
 
 The Photoshop layer. It contains:

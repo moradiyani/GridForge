@@ -66,7 +66,7 @@
     return '<polygon points="' + pts + '" ' + common + ' stroke-linejoin="round"' + anim + '/>';
   }
 
-  function render(container, plan) {
+  function render(container, plan, doAnimate) {
     if (!plan || !plan.shapes || !plan.shapes.length) {
       container.innerHTML = '<div class="preview-empty">No shapes yet</div>';
       return;
@@ -77,28 +77,27 @@
     var dw = Math.max(1, Math.round(plan.W * fit));
     var dh = Math.max(1, Math.round(plan.H * fit));
 
-    /* Animating hundreds of SVG nodes is wasteful; keep the preview static
-       for dense compositions (Photoshop output is unaffected). */
-    var animate = plan.shapes.length <= 400 && plan.motion && plan.motion.entrance !== 'none';
+    /* The entrance choreography plays once, and again when the motion settings
+       change. Re-animating on every slider tick would make the panel feel
+       unstable and would leave the preview mid-flight. Dense compositions stay
+       static for performance; Photoshop/AE output is unaffected. */
+    var animate = doAnimate !== false && plan.shapes.length <= 400 &&
+      plan.motion && plan.motion.entrance !== 'none';
     var effectivePlan = animate ? plan : { motion: { entrance: 'none' }, shapes: plan.shapes, connectors: plan.connectors, connectorsOpacity: plan.connectorsOpacity };
 
     var parts = [];
     parts.push('<svg class="gf-svg" width="' + dw + '" height="' + dh + '" viewBox="0 0 ' + plan.W + ' ' + plan.H + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">');
 
     if (plan.bg === 'transparent') {
-      var cell = Math.max(8, Math.round(Math.min(plan.W, plan.H) / 16));
-      var cols = Math.ceil(plan.W / cell);
-      var rows = Math.ceil(plan.H / cell);
-      var x, y;
-      parts.push('<g>');
-      for (y = 0; y < rows; y++) {
-        for (x = 0; x < cols; x++) {
-          var shade = (x + y) % 2 === 0 ? '#1b1b1e' : '#121214';
-          parts.push('<rect x="' + (x * cell) + '" y="' + (y * cell) + '" width="' + Math.min(cell, plan.W - x * cell) +
-            '" height="' + Math.min(cell, plan.H - y * cell) + '" fill="' + shade + '"/>');
-        }
+      /* Transparent comps read as a dark work surface with a faint diagonal
+         hatch rather than a checkerboard. */
+      parts.push('<rect x="0" y="0" width="' + plan.W + '" height="' + plan.H + '" fill="#0b0b0d"/>');
+      var gap = Math.max(10, Math.round(Math.min(plan.W, plan.H) / 70));
+      var span = plan.W + plan.H;
+      for (var hx = -plan.H; hx < span; hx += gap) {
+        parts.push('<line x1="' + hx + '" y1="0" x2="' + (hx + plan.H) + '" y2="' + plan.H +
+          '" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>');
       }
-      parts.push('</g>');
     } else {
       parts.push('<rect x="0" y="0" width="' + plan.W + '" height="' + plan.H + '" fill="' + esc(plan.bgColor) + '"/>');
     }

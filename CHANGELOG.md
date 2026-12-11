@@ -30,6 +30,27 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - `build-release` checksums exactly the current-version artifacts instead of
   every file present in `dist/`.
 - Panel CSS now respects `prefers-reduced-motion`.
+- After Effects preview no longer replays its entrance choreography on every
+  re-render, which could leave shapes hidden mid-animation.
+
+### Changed
+
+- **UI overhaul ("Obsidian Studio")** across both editions: layered near-black
+  surfaces, warm amber accent, hairline borders, flat controls, and a calmer
+  type scale.
+- **Viewport preview**: dark bezel, measurement grid, corner brackets, floating
+  artboard with shadow, ratio badge, and a warm floor light. Transparent
+  documents now render as a dark hatch instead of a checkerboard, and the
+  Photoshop default background is Dark so the panel opens on artwork rather
+  than a white square.
+- **Spotlight interaction**: a cursor-following highlight on tabs, cards, icon
+  boxes, segments, chips, buttons and presets. Hovered surfaces also wake a
+  soft chromatic edge — a warm hairline in Photoshop, a masked rainbow ring in
+  After Effects.
+- Sliders: thicker inset track, glowing fill with a slow sheen, and a thumb that
+  scales and blooms while dragging. Primary action gets a liquid light sweep.
+- Added `js/fx.js` (shared pointer feedback) and `tools/sync-ae-styles.js` so
+  the After Effects stylesheet is generated from the same base theme.
 
 ## [1.1.0] — 2026-12-01
 

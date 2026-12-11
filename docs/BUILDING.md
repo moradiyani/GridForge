@@ -162,7 +162,15 @@ ExtendScript host and the installers.
 ## After Effects edition
 
 The AE extension lives in `after-effects/extension/` (CEP panel + ExtendScript
-host in `host/gridforge.jsx`). Build and test it with:
+host in `host/gridforge.jsx`). Its stylesheet is **generated**, not edited:
+
+```powershell
+node tools/sync-ae-styles.js   # styles.css + styles-extras.css -> AE styles.css
+```
+
+Edit the shared theme in `styles.css` (UXP-safe) and Chromium-only extras in
+`after-effects/styles-extras.css` (backdrop blur, masked conic rings, stage
+light sweep). The same script copies `js/fx.js` into the AE panel. Build and test it with:
 
 ```powershell
 npm run build:ae       # dist/GridForgeAE-<version>.zip (extension + installers)

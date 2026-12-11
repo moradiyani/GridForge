@@ -62,20 +62,15 @@
     parts.push('<svg class="gf-svg" width="' + dw + '" height="' + dh + '" viewBox="0 0 ' + plan.W + ' ' + plan.H + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">');
 
     if (plan.bg === 'transparent') {
-      /* Explicit checkerboard cells: UXP's SVG renderer has no reliable <pattern>. */
-      var cell = Math.max(8, Math.round(Math.min(plan.W, plan.H) / 16));
-      var cols = Math.ceil(plan.W / cell);
-      var rows = Math.ceil(plan.H / cell);
-      var x, y;
-      parts.push('<g>');
-      for (y = 0; y < rows; y++) {
-        for (x = 0; x < cols; x++) {
-          var shade = (x + y) % 2 === 0 ? '#1b1b1e' : '#121214';
-          parts.push('<rect x="' + (x * cell) + '" y="' + (y * cell) + '" width="' + Math.min(cell, plan.W - x * cell) +
-            '" height="' + Math.min(cell, plan.H - y * cell) + '" fill="' + shade + '"/>');
-        }
+      /* Transparent documents read as a dark work surface with a faint
+         diagonal hatch, instead of the usual high-contrast checkerboard. */
+      parts.push('<rect x="0" y="0" width="' + plan.W + '" height="' + plan.H + '" fill="#0b0b0d"/>');
+      var gap = Math.max(10, Math.round(Math.min(plan.W, plan.H) / 70));
+      var span = plan.W + plan.H;
+      for (var hx = -plan.H; hx < span; hx += gap) {
+        parts.push('<line x1="' + hx + '" y1="0" x2="' + (hx + plan.H) + '" y2="' + plan.H +
+          '" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>');
       }
-      parts.push('</g>');
     } else {
       parts.push('<rect x="0" y="0" width="' + plan.W + '" height="' + plan.H + '" fill="' + esc(plan.bgColor) + '"/>');
     }

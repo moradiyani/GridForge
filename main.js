@@ -42,7 +42,7 @@
       width: 1080,
       height: 1080,
       res: 72,
-      bg: 'white',
+      bg: 'dark',
       bgColor: '#0E1014',
       group: 'GridForge',
       area: 'canvas',
@@ -111,6 +111,15 @@
     if (!on) setTimeout(function () { setProgress(0); }, 350);
   }
 
+  function ratioLabel(w, h) {
+    var a = Math.max(1, Math.round(w)), b = Math.max(1, Math.round(h));
+    var x = a, y = b;
+    while (y) { var t = y; y = x % y; x = t; }
+    var gw = Math.round(a / x), gh = Math.round(b / x);
+    if (gw > 21 || gh > 21) return (a / b).toFixed(2) + ':1';
+    return gw + ':' + gh;
+  }
+
   function updatePreview() {
     try {
       var d = dims();
@@ -124,6 +133,7 @@
       els.chipDoc.textContent = d.w + ' × ' + d.h + ' px';
       els.chipSeed.textContent = 'Seed ' + store.get('seed');
       els.chipShapes.textContent = plan.shapes.length + ' shapes' + (plan.truncated ? ' (capped)' : '');
+      if (els.stageBadge) els.stageBadge.textContent = 'fit · ' + ratioLabel(plan.W, plan.H);
     } catch (e) {
       console.error(e);
       els.previewSvg.innerHTML = '<div class="preview-empty">Preview error</div>';
@@ -239,6 +249,7 @@
       chipDoc: $('chip-doc'),
       chipSeed: $('chip-seed'),
       chipShapes: $('chip-shapes'),
+      stageBadge: $('stage-badge'),
       toast: $('toast'),
       progress: $('progress'),
       progressBar: $('progress-bar'),

@@ -9,14 +9,17 @@ output, so what you see is what gets generated.
 
 | Area | Purpose |
 | --- | --- |
-| **Preview card** | Scaled SVG preview of the current composition |
+| **Preview card** | A viewport with the composition floating on a lit stage, plus its fit ratio |
 | **Header** | Boxed live toggle |
 | **Tabs** | Layout, Shape, Color, Connect, Output |
 | **Preview chips** | Canvas size, seed, and shape count |
 | **Footer** | Reset, progress bar, **Generate grid** |
 
 Click the preview header to collapse or expand the preview. Collapsing it makes
-room for longer control lists on small screens.
+room for longer control lists on small screens. The stage shows a faint
+measurement grid and corner brackets, the artboard sits on a soft shadow, and
+the bottom-right badge shows the document's aspect ratio. Transparent documents
+render as a dark hatch rather than a checkerboard.
 
 ### Header controls
 

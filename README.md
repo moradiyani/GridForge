@@ -24,7 +24,7 @@ Tested against **Adobe Photoshop Beta 28.2** (2027) and **After Effects Beta 27.
 | --- | --- | --- |
 | <img src="docs/screenshots/layout.png" width="100%"> | <img src="docs/screenshots/shape.png" width="100%"> | <img src="docs/screenshots/output.png" width="100%"> |
 
-The panel uses compact icon tabs, clickable icon boxes instead of dropdowns, and a collapsible live preview. The screenshots show the panel in its 380 px-wide layout; it can be docked or floated and scales between 300 × 400 and 2000 × 2000.
+The panel uses compact icon tabs, clickable icon boxes instead of dropdowns, and a viewport-style live preview. Every control has a cursor-following spotlight, and hovered surfaces wake a soft chromatic edge hairline. The screenshots show the panel at 380 px wide; it can be docked or floated and scales between 300 × 400 and 2000 × 2000.
 
 ---
 
