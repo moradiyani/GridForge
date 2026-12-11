@@ -93,7 +93,7 @@ builds reproducible: rebuilding the same source produces identical bytes.
 ### Verify the package
 
 ```powershell
-Expand-Archive .\dist\GridForge-1.1.0.ccx "$env:TEMP\gridforge-check"
+Expand-Archive .\dist\GridForge-1.2.0.ccx "$env:TEMP\gridforge-check"
 Get-ChildItem "$env:TEMP\gridforge-check"
 ```
 
@@ -111,17 +111,18 @@ The release is triggered by a version tag:
 5. Create and push the tag:
 
    ```bash
-   git tag v1.1.0
-   git push origin v1.1.0
+   git tag v1.2.0
+   git push origin v1.2.0
    ```
 
 GitHub Actions then:
 
 - installs nothing (no dependencies)
 - runs `npm test`
-- runs `npm run build`
+- runs `npm run build` and `npm run build:ae`
 - creates `dist/SHA256SUMS.txt`
-- creates a GitHub Release for the tag with the `.ccx` and checksums attached
+- creates a GitHub Release for the tag with the `.ccx`, the AE `.zip` and
+  checksums attached
 
 To re-run a release manually, use the **Release** workflow's
 **Run workflow** button and enter the existing tag name.
@@ -153,9 +154,29 @@ first to discuss the trade-off.
 ## Continuous integration
 
 `.github/workflows/test.yml` runs on pushes to `main`/`master` and on pull
-requests. It tests Node 18, 20 and 22, syntax-checks every script, builds the
-`.ccx`, and verifies that `manifest.json`, `index.html` and `js/render.js` are at
-the archive root.
+requests. It tests Node 18, 20 and 22, syntax-checks every script, builds both
+packages, and verifies that `manifest.json`, `index.html` and `js/render.js` are
+at the `.ccx` root and that the AE zip contains the CEP manifest, the
+ExtendScript host and the installers.
+
+## After Effects edition
+
+The AE extension lives in `after-effects/extension/` (CEP panel + ExtendScript
+host in `host/gridforge.jsx`). Build and test it with:
+
+```powershell
+npm run build:ae       # dist/GridForgeAE-<version>.zip (extension + installers)
+npm run test:ae-live   # runs the real host in After Effects (-noui -r):
+                       # generates a comp and asserts layers, entrance keys,
+                       # loop keys, trim keys, rebuild and clear.
+                       # Skips cleanly when AE is not installed (CI-safe).
+```
+
+The AE version is `ExtensionBundleVersion` in
+`after-effects/extension/CSXS/manifest.xml`; release tags (e.g. `v1.2.0`)
+publish both editions together. To try the panel while editing, re-run the
+included installer from the zip and restart After Effects (CEP panels do not
+hot-reload). See `after-effects/README.md` for the full AE guide.
 
 ## Local checks before pushing
 

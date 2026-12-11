@@ -1,7 +1,7 @@
 {
   "name": "gridforge",
-  "version": "1.1.0",
-  "description": "Procedural grid studio for Adobe Photoshop — live canvas sync, region targeting and editable vector output.",
+  "version": "1.2.0",
+  "description": "Procedural grid studio for Adobe Photoshop and After Effects — live sync, region targeting, editable vector output and keyframed motion.",
   "author": "MOW",
   "license": "MIT",
   "private": true,
@@ -9,8 +9,10 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node tools/test-logic.js && node tools/test-render.js && node tools/test-live.js",
+    "test": "node tools/test-logic.js && node tools/test-render.js && node tools/test-live.js && node tools/test-ae-logic.js",
     "build": "node tools/build-ccx.js",
+    "build:ae": "node tools/build-ae-zip.js",
+    "test:ae-live": "node tools/test-ae-integration.js",
     "release": "node tools/build-release.js"
   },
   "keywords": [

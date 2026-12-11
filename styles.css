@@ -801,3 +801,9 @@ input { min-height: 0 !important; line-height: normal !important; }
 
 .ico { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
 .ico-svg { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-chev, .card-chev, .switch-knob, .progress-bar, .toast {
+    transition: none !important;
+  }
+}

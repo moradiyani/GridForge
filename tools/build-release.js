@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * Local release helper: build the .ccx and write SHA256SUMS.txt.
+ * Local release helper: run the full test suite, build both distributable
+ * packages (Photoshop .ccx + After Effects .zip), and write SHA256SUMS.txt
+ * containing exactly the current-version artifacts.
  *
- * The GitHub release workflow does the same steps; this script exists so a
- * maintainer can produce an identical local artifact before tagging.
+ * The GitHub release workflow performs the same steps; this script exists so
+ * a maintainer can produce identical artifacts before tagging.
  */
 
 "use strict";
@@ -26,28 +28,41 @@ function sha256(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 
+function psVersion() {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
+  return manifest.version || "0.0.0";
+}
+
+function aeVersion() {
+  const xml = fs.readFileSync(path.join(ROOT, "after-effects", "extension", "CSXS", "manifest.xml"), "utf8");
+  const m = xml.match(/ExtensionBundleVersion="([^"]+)"/);
+  return m ? m[1] : "0.0.0";
+}
+
 function main() {
   run(process.execPath, [path.join(__dirname, "test-logic.js")]);
   run(process.execPath, [path.join(__dirname, "test-render.js")]);
   run(process.execPath, [path.join(__dirname, "test-live.js")]);
+  run(process.execPath, [path.join(__dirname, "test-ae-logic.js")]);
   run(process.execPath, [path.join(__dirname, "build-ccx.js")]);
+  run(process.execPath, [path.join(__dirname, "build-ae-zip.js")]);
 
-  const packages = fs
-    .readdirSync(DIST)
-    .filter((name) => name.toLowerCase().endsWith(".ccx"))
-    .sort();
+  const expected = [
+    `GridForge-${psVersion()}.ccx`,
+    `GridForgeAE-${aeVersion()}.zip`
+  ];
 
-  if (packages.length === 0) {
-    console.error("\n  build-release: no .ccx files found in dist/\n");
-    process.exit(1);
-  }
-
-  const lines = packages.map((name) => {
+  const lines = [];
+  for (const name of expected) {
     const file = path.join(DIST, name);
+    if (!fs.existsSync(file)) {
+      console.error(`\n  build-release: expected artifact missing: ${name}\n`);
+      process.exit(1);
+    }
     const digest = sha256(file);
     console.log(`  ${digest}  ${name}`);
-    return `${digest}  ${name}`;
-  });
+    lines.push(`${digest}  ${name}`);
+  }
 
   const sums = path.join(DIST, "SHA256SUMS.txt");
   fs.writeFileSync(sums, lines.join("\n") + "\n", "utf8");

@@ -1,0 +1,72 @@
+GridForge for After Effects — install guide
+============================================
+
+GridForge AE is a CEP extension (HTML panel + ExtendScript host).
+It works in After Effects 2022 (v22) and newer, including 2024 / 2025 / 2026
+and the 27.x Beta line.
+
+QUICK INSTALL
+-------------
+Windows:
+  1. Extract this ZIP anywhere (keep the files together).
+  2. Right-click Install-GridForgeAE.ps1 -> Run with PowerShell.
+     (If PowerShell blocks it: powershell -ExecutionPolicy Bypass -File .\Install-GridForgeAE.ps1)
+  3. Quit After Effects completely and relaunch it.
+  4. Open Window > Extensions > GridForge.
+
+macOS:
+  1. Extract this ZIP anywhere (keep the files together).
+  2. In Terminal:  bash ./install-gridforgeae.sh
+  3. Quit After Effects completely and relaunch it.
+  4. Open Window > Extensions > GridForge.
+
+MANUAL INSTALL
+--------------
+Copy the "com.mow.gridforge.ae" folder into:
+  Windows:  %APPDATA%\Adobe\CEP\extensions\
+  macOS:    ~/Library/Application Support/Adobe/CEP/extensions/
+
+Then enable unsigned panels (PlayerDebugMode):
+  Windows (registry, string value "1"):
+    HKCU\Software\Adobe\CSXS.11   PlayerDebugMode
+    HKCU\Software\Adobe\CSXS.12   PlayerDebugMode
+  macOS (Terminal):
+    defaults write com.adobe.CSXS.11 PlayerDebugMode 1
+    defaults write com.adobe.CSXS.12 PlayerDebugMode 1
+    killall cfprefsd
+
+Restart After Effects after installing.
+
+USING THE PANEL
+---------------
+- Presets (top bar): Poster grid, Ripple intro, Floating texture,
+  Draw-on network. A preset only changes settings — press Generate.
+- Layout / Shape / Color: same engines as the Photoshop plugin.
+- Motion: entrance animation (fade, scale, pop, slide, rotate, bounce),
+  stagger order (order / row / column / distance / random), easing, and
+  keyframed loops (pulse, float, spin, wave, breathe) applied to each
+  shape group's transform, so loops compose with entrances.
+- Connect: lines between shapes, with optional draw-on (Trim Paths).
+- Output: New comp (size, fps, duration, background) or Active comp.
+  Area: full comp or a custom rectangle.
+- Generate builds editable shape layers in a "GridForge ::" root null.
+  Re-running Generate replaces only GridForge layers.
+- Live sync rebuilds as you edit (debounced). Every Generate/Live sync
+  is ONE undo step: Ctrl+Z / Cmd+Z steps back through them in After
+  Effects' own undo history.
+- Clear removes only GridForge-generated layers.
+
+TROUBLESHOOTING
+---------------
+Panel missing from Window > Extensions?
+  - PlayerDebugMode must be set (see above) and After Effects restarted.
+  - On newer AE it may be listed under "Extensions (Legacy)".
+Blank panel?
+  - Delete the CEP cache: Windows %LOCALAPPDATA%\Temp\cep_cache,
+    macOS ~/Library/Caches/CSXS/cep_cache — then relaunch AE.
+"Not in AE" in the header pill means the HTML was opened in a browser.
+  Open the panel inside After Effects instead.
+
+Full documentation:
+  https://github.com/moradiyani/GridForge (docs/ + after-effects/README.md)
+License: MIT — Copyright (c) 2026 MOW

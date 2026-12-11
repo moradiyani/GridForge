@@ -35,8 +35,10 @@ jobs:
           find . -name '*.js' -not -path './node_modules/*' -print0 \
             | xargs -0 -n1 node --check
 
-      - name: Build .ccx package
-        run: npm run build
+      - name: Build packages
+        run: |
+          npm run build
+          npm run build:ae
 
       - name: Verify package layout
         run: |
@@ -46,3 +48,7 @@ jobs:
           unzip -l dist/*.ccx | grep -E ' manifest\.json$'
           unzip -l dist/*.ccx | grep -E ' index\.html$'
           unzip -l dist/*.ccx | grep -E ' js/render\.js$'
+          unzip -l dist/*.zip
+          unzip -l dist/*.zip | grep -E 'com\.mow\.gridforge\.ae/CSXS/manifest\.xml$'
+          unzip -l dist/*.zip | grep -E 'com\.mow\.gridforge\.ae/host/gridforge\.jsx$'
+          unzip -l dist/*.zip | grep -E ' Install-GridForgeAE\.ps1$'

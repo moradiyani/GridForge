@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag to publish (for example v1.1.0)"
+        description: "Existing tag to publish (for example v1.2.0)"
         required: true
 
 permissions:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   release:
-    name: Build and publish .ccx
+    name: Build and publish packages
     runs-on: ubuntu-latest
 
     steps:
@@ -33,14 +33,16 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Build package
-        run: npm run build
+      - name: Build packages
+        run: |
+          npm run build
+          npm run build:ae
 
       - name: Write checksums
         run: |
           set -euo pipefail
           cd dist
-          sha256sum *.ccx > SHA256SUMS.txt
+          sha256sum *.ccx *.zip > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Publish GitHub Release
@@ -52,12 +54,12 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             # Replace assets from an earlier run; --clobber alone can race
             # with an asset that is still being registered.
-            for asset in dist/*.ccx dist/SHA256SUMS.txt; do
+            for asset in dist/*.ccx dist/*.zip dist/SHA256SUMS.txt; do
               gh release delete-asset "$TAG" "$(basename "$asset")" --yes >/dev/null 2>&1 || true
             done
-            gh release upload "$TAG" dist/*.ccx dist/SHA256SUMS.txt
+            gh release upload "$TAG" dist/*.ccx dist/*.zip dist/SHA256SUMS.txt
           else
-            gh release create "$TAG" dist/*.ccx dist/SHA256SUMS.txt \
+            gh release create "$TAG" dist/*.ccx dist/*.zip dist/SHA256SUMS.txt \
               --title "GridForge ${TAG#v}" \
               --generate-notes
           fi

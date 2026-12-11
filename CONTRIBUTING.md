@@ -117,6 +117,6 @@ A good pull request:
 1. Update the version in `manifest.json` and `package.json`.
 2. Move the `Unreleased` notes in `CHANGELOG.md` under the new version.
 3. Run `npm test` and `npm run build`.
-4. Commit, then create and push a tag: `git tag v1.1.0 && git push origin v1.1.0`.
+4. Commit, then create and push a tag: `git tag v1.2.0 && git push origin v1.2.0`.
 5. The release workflow tests the code, builds the `.ccx`, writes
    `SHA256SUMS.txt` and attaches both to the GitHub Release.

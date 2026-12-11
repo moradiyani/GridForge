@@ -44,7 +44,7 @@ official Releases page.
 Use this when double-click does nothing, or for scripted installation.
 
 ```powershell
-& "C:\Program Files\Common Files\Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe" /install "C:\path\to\GridForge-1.1.0.ccx"
+& "C:\Program Files\Common Files\Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe" /install "C:\path\to\GridForge-1.2.0.ccx"
 ```
 
 The installer prints a result in the console. A return code of `0` means
@@ -69,7 +69,7 @@ and allow the file, or verify the checksum first and use UPIA below.
 ### Method 2 — Unified Plugin Installer Agent
 
 ```bash
-"/Library/Application Support/Adobe/Adobe Desktop Common/RemoteComponents/UPI/UnifiedPluginInstallerAgent/UnifiedPluginInstallerAgent.app/Contents/MacOS/UnifiedPluginInstallerAgent" /install "$HOME/Downloads/GridForge-1.1.0.ccx"
+"/Library/Application Support/Adobe/Adobe Desktop Common/RemoteComponents/UPI/UnifiedPluginInstallerAgent/UnifiedPluginInstallerAgent.app/Contents/MacOS/UnifiedPluginInstallerAgent" /install "$HOME/Downloads/GridForge-1.2.0.ccx"
 ```
 
 For a system-wide install you may need `sudo`. Restart Photoshop afterwards.
@@ -81,14 +81,14 @@ Every release includes `SHA256SUMS.txt`.
 Windows:
 
 ```powershell
-Get-FileHash .\GridForge-1.1.0.ccx -Algorithm SHA256
+Get-FileHash .\GridForge-1.2.0.ccx -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
 macOS:
 
 ```bash
-shasum -a 256 GridForge-1.1.0.ccx
+shasum -a 256 GridForge-1.2.0.ccx
 cat SHA256SUMS.txt
 ```
 
@@ -138,6 +138,20 @@ Generated documents and layers remain in your files.
 | Panel is blank or shows `require is not defined` | You opened `index.html` in a browser. Open the panel inside Photoshop instead. |
 | Enterprise-managed machine blocks the install | Ask your IT administrator to allow the plugin id `com.mow.gridforge`; managed environments can block unsigned `.ccx` packages. |
 | Two copies appear | Uninstall both, then install once. Do not load the same folder through UDT while a packaged copy is installed. |
+
+## Installing the After Effects edition
+
+The After Effects edition is a CEP extension, installed differently from the
+Photoshop `.ccx`:
+
+1. Download `GridForgeAE-<version>.zip` from the Releases page and extract it.
+2. Windows: run `Install-GridForgeAE.ps1`. macOS: run
+   `bash ./install-gridforgeae.sh`. The installer copies the extension into
+   your per-user CEP folder and enables `PlayerDebugMode`.
+3. Restart After Effects and open **Window → Extensions → GridForge**.
+
+Full instructions, manual install steps and troubleshooting are in
+[after-effects/README.md](../after-effects/README.md).
 
 ## For developers
 

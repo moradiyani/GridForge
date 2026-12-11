@@ -14,7 +14,7 @@ shape cap.
 - Install from a terminal with UPIA:
 
   ```powershell
-  & "C:\Program Files\Common Files\Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe" /install "C:\path\to\GridForge-1.1.0.ccx"
+  & "C:\Program Files\Common Files\Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe" /install "C:\path\to\GridForge-1.2.0.ccx"
   ```
 
   On macOS, use the path in [INSTALL.md](INSTALL.md#install-on-macos).

@@ -7,6 +7,30 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-11
+
+### Added
+
+- **GridForge for After Effects** (AE edition 1.0.0): CEP extension with the
+  same layout/shape/color engines, a dedicated Motion tab (entrances, stagger
+  orders, easings, keyframed loops), draw-on connectors, presets, Live sync
+  and native single-step undo. Installs from `GridForgeAE-1.0.0.zip` with
+  one-click Windows/macOS installers. See `after-effects/README.md`.
+- AE logic tests (`tools/test-ae-logic.js`) in `npm test`, plus a real
+  After Effects integration test (`npm run test:ae-live`) that runs the
+  production host headlessly and asserts layers, keyframes, loops and trim
+  paths.
+- Release workflow now builds and attaches both the Photoshop `.ccx` and the
+  After Effects zip, with checksums for both.
+
+### Fixed
+
+- Photoshop preview meta line now shows the item-cap note consistently with
+  the shapes chip.
+- `build-release` checksums exactly the current-version artifacts instead of
+  every file present in `dist/`.
+- Panel CSS now respects `prefers-reduced-motion`.
+
 ## [1.1.0] — 2026-12-01
 
 ### Changed

@@ -120,7 +120,7 @@
       var areaNote = (store.get('output.area') || 'canvas') === 'canvas'
         ? ''
         : ' · area ' + region.w + '×' + region.h + ' at ' + region.x + ',' + region.y;
-      els.meta.textContent = d.w + ' × ' + d.h + areaNote + ' · ' + plan.shapes.length + ' items';
+      els.meta.textContent = d.w + ' × ' + d.h + areaNote + ' · ' + plan.shapes.length + ' items' + (plan.truncated ? ' (capped)' : '');
       els.chipDoc.textContent = d.w + ' × ' + d.h + ' px';
       els.chipSeed.textContent = 'Seed ' + store.get('seed');
       els.chipShapes.textContent = plan.shapes.length + ' shapes' + (plan.truncated ? ' (capped)' : '');

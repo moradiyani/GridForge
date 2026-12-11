@@ -1,16 +1,20 @@
 # GridForge
 
-**A procedural grid studio for Adobe Photoshop — built as a UXP plugin panel.**
+**A procedural grid studio for Adobe Photoshop and After Effects.**
 
-GridForge generates geometric grids, patterns and scatter compositions entirely from scratch. Every dot, ring, star and connector is created as real, editable Photoshop content — no external images, no manual placement. Dial in a shape, a palette and a layout, watch the panel preview, then **Generate** or leave **Live** on and watch the grid draw itself on the Photoshop canvas as you edit.
+GridForge generates geometric grids, patterns and scatter compositions entirely from scratch. Every dot, ring, star and connector is created as real, editable native content — no external images, no manual placement. Dial in a shape, a palette and a layout, watch the panel preview, then **Generate** or leave **Live** on and watch the composition draw itself on your canvas or timeline as you edit.
 
-![Version](https://img.shields.io/badge/version-1.1.0-e6a15c)
+- **Photoshop (UXP plugin)** — live canvas sync, region targeting, editable vector shape layers.
+- **After Effects (CEP extension)** — the same engines plus entrances, stagger orders, easing, keyframed loops and draw-on connectors, all as real AE keyframes.
+
+![Version](https://img.shields.io/badge/version-1.2.0-e6a15c)
 ![License](https://img.shields.io/badge/license-MIT-6f6f78)
 ![Photoshop](https://img.shields.io/badge/Photoshop-24.0%2B-e6a15c)
+![After%20Effects](https://img.shields.io/badge/After%20Effects-22.0%2B-e6a15c)
 ![UXP](https://img.shields.io/badge/UXP-Manifest%20v5-5fd39a)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-5fd39a)
 
-Tested against **Adobe Photoshop Beta 28.2** (2027). Works on Photoshop **24.0+** (UXP Manifest v5, API version 2).
+Tested against **Adobe Photoshop Beta 28.2** (2027) and **After Effects Beta 27.1**. Photoshop works on **24.0+** (UXP Manifest v5, API version 2); After Effects works on **22.0+** (CEP 11/12).
 
 ---
 
@@ -72,10 +76,44 @@ More recipes and control-by-control explanations are in **[docs/USAGE.md](docs/U
 
 ---
 
+## After Effects version
+
+GridForge also ships for **After Effects** as a CEP extension (works on AE
+**22.0+**). The same layout/shape/color engines drive native, editable shape
+layers — plus a dedicated **Motion** tab.
+
+| Layout | Motion | Output |
+| --- | --- | --- |
+| <img src="docs/screenshots/ae-layout.png" width="100%"> | <img src="docs/screenshots/ae-motion.png" width="100%"> | <img src="docs/screenshots/ae-output.png" width="100%"> |
+
+Highlights of the AE edition:
+
+- **Creative animation** — entrances (fade, scale, pop, slide, rotate,
+  bounce), stagger by order/row/column/distance/random, five easings, and
+  keyframed loops (pulse, float, spin, wave, breathe) on each shape group.
+- **Draw-on connectors** — Trim Paths animation so networks draw themselves.
+- **Live sync + native undo** — edits rebuild in AE as you work; every
+  Generate/Live sync is exactly one Ctrl/Cmd+Z step in AE's own history.
+- **Presets** — Poster grid, Ripple intro, Floating texture, Draw-on network.
+- **New comp or Active comp** output, custom area, canvas presets up to 4K.
+
+Install: download `GridForgeAE-<version>.zip` from Releases, extract it, run
+`Install-GridForgeAE.ps1` (Windows) or `install-gridforgeae.sh` (macOS),
+restart After Effects, then open **Window → Extensions → GridForge**.
+Full guide: **[after-effects/README.md](after-effects/README.md)**.
+
+> Why CEP instead of UXP? UXP for After Effects is in public beta (AE Beta
+> 27.1) with an incomplete API. CEP runs today on all stable AE releases
+> (2022–2026+), so the AE edition ships as CEP; generation logic is isolated
+> for a future UXP port.
+
+---
+
 ## Documentation
 
 | Document | Contents |
 | --- | --- |
+| [after-effects/README.md](after-effects/README.md) | After Effects edition: install, Motion tab, presets, undo/live semantics |
 | [docs/INSTALL.md](docs/INSTALL.md) | Download, install, update, uninstall, checksums |
 | [docs/USAGE.md](docs/USAGE.md) | Every tab and control, recipes, limits |
 | [docs/BUILDING.md](docs/BUILDING.md) | Dev mode, tests, `.ccx` packaging, releases |
@@ -105,13 +143,24 @@ js/
   live.js            Debounced, serialized live-preview engine
   ui.js              Reactive store, icon tabs, controls, schema
 icons/               Generated PNG panel/plugin icons
+after-effects/       After Effects CEP extension (client panel + ExtendScript host)
+  extension/
+    CSXS/manifest.xml  CEP manifest (bundle com.mow.gridforge.ae, host AEFT)
+    client/            Panel HTML/CSS/JS (tabs incl. Motion, presets, live sync)
+    host/gridforge.jsx Shape layers, keyframes, loops, Trim Paths, undo groups
+  installers/          One-click installers (Windows/macOS) + INSTALL.txt
+  README.md            AE edition documentation
 docs/                User and developer documentation
 tools/
   make-icons.js      PNG icon generator (Node, no dependencies)
-  build-ccx.js       Dependency-free .ccx packager
+  build-ccx.js       Dependency-free .ccx packager (Photoshop)
+  build-ae-zip.js    Dependency-free AE zip packager (with installers)
+  build-release.js   Tests + both packages + SHA256SUMS.txt
   test-logic.js      Geometry/layout/color logic tests
   test-render.js     Photoshop descriptor tests
   test-live.js       Live engine debounce/serialization tests
+  test-ae-logic.js   AE plan delays/rotation/host contract tests
+  test-ae-integration.js  Real After Effects run (skips when AE absent)
 .github/             Issue templates, PR template, CI and release workflows
 ```
 
@@ -122,14 +171,18 @@ tools/
 Requires Node.js 18+ (no dependencies).
 
 ```powershell
-# Run all tests
+# Run all tests (Photoshop + After Effects logic)
 npm test
 
 # Syntax-check every script
 Get-ChildItem -Recurse -Filter *.js | ForEach-Object { node --check $_.FullName }
 
-# Build the installable package
-npm run build
+# Build the installable packages
+npm run build        # Photoshop: dist/GridForge-<version>.ccx
+npm run build:ae     # After Effects: dist/GridForgeAE-<version>.zip
+
+# Optional: run the AE host against a real After Effects installation
+npm run test:ae-live
 ```
 
 For live editing, load `manifest.json` in the **Adobe UXP Developer Tool** and use **Reload** after changes. See [docs/BUILDING.md](docs/BUILDING.md).
@@ -150,12 +203,16 @@ For live editing, load `manifest.json` in the **Adobe UXP Developer Tool** and u
 
 Releases are built by GitHub Actions when a `v*` tag is pushed:
 
-1. Update `version` in `manifest.json` and `package.json`.
+1. Update `version` in `manifest.json` and `package.json` (and
+   `ExtensionBundleVersion` in `after-effects/extension/CSXS/manifest.xml`
+   when the AE edition changes).
 2. Update `CHANGELOG.md`.
-3. Run `npm test` and `npm run build`.
-4. `git tag v1.1.0 && git push origin v1.1.0`
+3. Run `npm test` and `npm run release` (builds both packages + checksums).
+4. `git tag v1.2.0 && git push origin v1.2.0`
 
-The workflow runs the tests, builds `dist/GridForge-<version>.ccx`, writes `SHA256SUMS.txt`, and attaches both to the GitHub Release.
+The workflow runs the tests, builds `dist/GridForge-<version>.ccx` and
+`dist/GridForgeAE-<version>.zip`, writes `SHA256SUMS.txt`, and attaches all
+three to the GitHub Release.
 
 ---
 
