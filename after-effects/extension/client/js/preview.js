@@ -91,12 +91,12 @@
     if (plan.bg === 'transparent') {
       /* Transparent comps read as a dark work surface with a faint diagonal
          hatch rather than a checkerboard. */
-      parts.push('<rect x="0" y="0" width="' + plan.W + '" height="' + plan.H + '" fill="#0b0b0d"/>');
+      parts.push('<rect x="0" y="0" width="' + plan.W + '" height="' + plan.H + '" fill="#0B0B0B"/>');
       var gap = Math.max(10, Math.round(Math.min(plan.W, plan.H) / 18));
       var span = plan.W + plan.H;
       for (var hx = -plan.H; hx < span; hx += gap) {
         parts.push('<line x1="' + hx + '" y1="0" x2="' + (hx + plan.H) + '" y2="' + plan.H +
-          '" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>');
+          '" stroke="#F2F2F2" stroke-opacity="0.03" stroke-width="1"/>');
       }
     } else {
       parts.push('<rect x="0" y="0" width="' + plan.W + '" height="' + plan.H + '" fill="' + esc(plan.bgColor) + '"/>');
@@ -111,7 +111,7 @@
         Math.abs(rg.w - plan.W) < 0.5 && Math.abs(rg.h - plan.H) < 0.5;
       if (!full) {
         parts.push('<rect x="' + n(rg.x) + '" y="' + n(rg.y) + '" width="' + n(rg.w) + '" height="' + n(rg.h) +
-          '" fill="none" stroke="#8b7cf0" stroke-opacity="0.65" stroke-width="' + n(Math.max(1, edge * 1.4)) +
+          '" fill="none" stroke="#D0FE17" stroke-opacity="0.7" stroke-width="' + n(Math.max(1, edge * 1.4)) +
           '" stroke-dasharray="' + n(Math.max(4, plan.W / 90)) + ' ' + n(Math.max(3, plan.W / 140)) + '"/>');
       }
     }
@@ -128,7 +128,7 @@
     }
 
     parts.push('<rect x="' + n(edge / 2) + '" y="' + n(edge / 2) + '" width="' + n(plan.W - edge) +
-      '" height="' + n(plan.H - edge) + '" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="' + n(edge) + '"/>');
+      '" height="' + n(plan.H - edge) + '" fill="none" stroke="#F2F2F2" stroke-opacity="0.18" stroke-width="' + n(edge) + '"/>');
 
     parts.push('</svg>');
     container.innerHTML = parts.join('');

@@ -1,30 +1,44 @@
 /* ---------------------------------------------------------------------------
-   GridForge AE — Chromium-only layer. Real backdrop blur and crisper glass,
-   on top of the shared theme. Everything degrades to the UXP-safe base.
+   GridForge AE — Chromium layer. Liquid Glass is reserved for floating chrome
+   (header, footer, status pill), per the brand material rules. Content cards
+   stay flat Graphite.
    --------------------------------------------------------------------------- */
 
+/* ------------------------------------------------------------- glass chrome */
 .app-header,
 .app-footer {
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  backdrop-filter: blur(20px) saturate(1.2);
-  background: rgba(10, 10, 13, 0.82);
+  background: rgba(20, 20, 20, 0.68);
+  -webkit-backdrop-filter: saturate(185%) blur(28px);
+  backdrop-filter: saturate(185%) blur(28px);
 }
 
-/* Glass cards: faint white film plus blur behind, no loud gradients. */
-.card,
-.preview-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.008));
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
-  backdrop-filter: blur(14px) saturate(1.1);
+.app-header {
+  position: relative;
 }
 
-.card::after {
+.app-header::after {
   content: "";
   position: absolute;
-  top: 0; left: 16px; right: 16px;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16) 30%,
+    rgba(208, 254, 23, 0.22) 50%,
+    rgba(255, 255, 255, 0.14) 70%,
+    transparent);
   pointer-events: none;
+}
+
+/* Floating status pill: full Liquid Glass spec with a directional rim. */
+.live-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.12)),
+    rgba(28, 28, 30, 0.56);
+  -webkit-backdrop-filter: saturate(185%) blur(20px);
+  backdrop-filter: saturate(185%) blur(20px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 /* --------------------------------------------------------------- presets */
@@ -33,38 +47,40 @@
   align-items: center;
   flex-wrap: wrap;
   flex: 0 0 auto;
-  padding: 9px 11px 0;
+  padding: 10px 12px 0;
 }
 
 .presets-label {
+  font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-3);
-  margin: 0 8px 5px 1px;
+  color: var(--muted);
+  margin: 0 8px 5px 0;
 }
 
 .preset-chip {
-  height: 26px;
+  height: 27px;
   display: flex;
   align-items: center;
   margin: 0 5px 5px 0;
-  padding: 0 11px;
+  padding: 0 12px;
   border-radius: var(--r-pill);
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--text-2);
-  font-size: 9px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--silver);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
   cursor: pointer;
   user-select: none;
   position: relative;
   overflow: hidden;
-  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
-              background var(--t-fast) var(--ease);
+  transition: color var(--t-fast) var(--ease-brand), border-color var(--t-fast) var(--ease-brand);
 }
 
-.preset-chip:hover { color: var(--text); border-color: var(--line-3); background: var(--surface-3); }
-.preset-chip:focus-visible { outline: 1px solid var(--primary-line); outline-offset: 2px; }
+.preset-chip:hover { color: var(--text); border-color: var(--silver); }
+.preset-chip:focus-visible { outline: 1px solid var(--lime); outline-offset: 2px; }
 
 .mini-color {
   flex: 0 0 auto;
@@ -72,26 +88,20 @@
   height: 28px;
   margin-left: 6px;
   padding: 0;
-  border: 1px solid var(--line-2);
-  border-radius: 50%;
-  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  background: var(--surface);
   cursor: pointer;
   overflow: hidden;
 }
 
 .mini-color::-webkit-color-swatch-wrapper { padding: 3px; }
-.mini-color::-webkit-color-swatch { border: none; border-radius: 50%; }
+.mini-color::-webkit-color-swatch { border: none; border-radius: 2px; }
 
 .btn-danger:hover {
-  color: #ffc7cc;
-  border-color: rgba(239, 95, 107, 0.4);
-  background: var(--red-soft);
+  color: #ffd2d4;
+  border-color: rgba(229, 72, 77, 0.5);
 }
-
-/* --------------------------------------- hairlines are plain white everywhere */
-/* (The base already defines a neutral hover hairline; here we only make it a
-   touch brighter for the blurred surfaces.) */
-.spot-edge:hover::after { background: rgba(255, 255, 255, 0.3); }
 
 /* ------------------------------------------------------------- live status */
 .live-pill.on .live-dot { animation: gf-live-pulse 2.4s ease-in-out infinite; }
@@ -102,24 +112,11 @@
 }
 
 /* ------------------------------------------------------------ AE viewport */
-.preview-frame {
-  height: 166px;
-}
+.preview-frame { height: 166px; }
 
 .stage-grid {
-  -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000 34%, transparent 100%);
-  mask-image: radial-gradient(80% 80% at 50% 50%, #000 34%, transparent 100%);
-}
-
-.preview-svg > svg {
-  transition: box-shadow var(--t-mid) var(--ease);
-}
-
-.preview-card:hover .preview-svg > svg {
-  box-shadow:
-    0 20px 40px rgba(0, 0, 0, 0.66),
-    0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 0 34px rgba(108, 92, 231, 0.10);
+  -webkit-mask-image: radial-gradient(82% 82% at 50% 50%, #000 36%, transparent 100%);
+  mask-image: radial-gradient(82% 82% at 50% 50%, #000 36%, transparent 100%);
 }
 
 /* ---------------------------------------------------- preview choreography */
@@ -128,7 +125,7 @@
   transform-box: fill-box;
   transform-origin: center;
   animation-fill-mode: both;
-  animation-timing-function: cubic-bezier(0.22, 0.9, 0.3, 1);
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   animation-iteration-count: 1;
 }
 
@@ -146,30 +143,28 @@
 }
 @keyframes gf-pv-pop {
   0% { opacity: 0; transform: scale(0); }
-  72% { opacity: 1; transform: scale(1.12); }
+  72% { opacity: 1; transform: scale(1.10); }
   100% { opacity: 1; transform: scale(1); }
 }
 @keyframes gf-pv-slide {
-  from { opacity: 0; transform: translateY(22px); }
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes gf-pv-rotate {
-  from { opacity: 0; transform: rotate(-100deg) scale(0.5); }
+  from { opacity: 0; transform: rotate(-90deg) scale(0.55); }
   to { opacity: 1; transform: rotate(0deg) scale(1); }
 }
 @keyframes gf-pv-bounce {
   0% { opacity: 0; transform: scale(0); }
-  35% { opacity: 1; transform: scale(1.14); }
-  55% { transform: scale(0.9); }
-  72% { transform: scale(1.05); }
-  86% { transform: scale(0.98); }
+  38% { opacity: 1; transform: scale(1.10); }
+  58% { transform: scale(0.94); }
+  78% { transform: scale(1.03); }
   100% { opacity: 1; transform: scale(1); }
 }
 
 /* ---------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .live-pill .live-dot,
-  .tab-panel,
   .gf-anim-fade, .gf-anim-scale, .gf-anim-pop,
   .gf-anim-slide, .gf-anim-rotate, .gf-anim-bounce {
     animation: none !important;

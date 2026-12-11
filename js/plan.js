@@ -202,7 +202,7 @@
       truncated: truncated,
       bg: outBg,
       connectorsOpacity: clamp(state.connect.opacity, 0, 100),
-      bgColor: outBg === 'custom' ? state.output.bgColor : (outBg === 'dark' ? '#0E1014' : '#FFFFFF')
+      bgColor: outBg === 'custom' ? state.output.bgColor : (outBg === 'dark' ? '#0B0B0B' : '#FFFFFF')
     };
   }
 

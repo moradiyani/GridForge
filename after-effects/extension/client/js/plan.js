@@ -266,7 +266,7 @@
       truncated: truncated,
       bg: outBg,
       connectorsOpacity: clamp(state.connect.opacity, 0, 100),
-      bgColor: outBg === 'custom' ? state.output.bgColor : (outBg === 'dark' ? '#0E1014' : '#FFFFFF'),
+      bgColor: outBg === 'custom' ? state.output.bgColor : (outBg === 'dark' ? '#0B0B0B' : '#FFFFFF'),
       motion: {
         entrance: m.entrance || 'none',
         duration: Math.max(0.05, Number(m.duration) || 0.6),

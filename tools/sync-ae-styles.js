@@ -40,9 +40,22 @@ function syncFx() {
   console.log("  synced js/fx.js -> extension/client/js/fx.js");
 }
 
+/** Brand fonts are shared between both panels. */
+function syncFonts() {
+  const src = path.join(ROOT, "fonts");
+  const dst = path.join(ROOT, "after-effects", "extension", "client", "fonts");
+  fs.mkdirSync(dst, { recursive: true });
+  for (const name of fs.readdirSync(src)) {
+    if (!name.endsWith(".woff2")) continue;
+    fs.copyFileSync(path.join(src, name), path.join(dst, name));
+  }
+  console.log("  synced fonts/ -> extension/client/fonts/");
+}
+
 function main() {
   syncStyles();
   syncFx();
+  syncFonts();
   const bytes = fs.statSync(AE_CSS).size;
   console.log(`\n  AE stylesheet ${(bytes / 1024).toFixed(1)} KB\n`);
 }

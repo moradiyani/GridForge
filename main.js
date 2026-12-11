@@ -25,8 +25,8 @@
     },
     color: {
       mode: 'gradient',
-      c1: '#8B7CF0',
-      c2: '#D9D4FF',
+      c1: '#D0FE17',
+      c2: '#F2F2F2',
       opacity: 100
     },
     connect: {
@@ -43,7 +43,7 @@
       height: 1080,
       res: 72,
       bg: 'dark',
-      bgColor: '#0E1014',
+      bgColor: '#0B0B0B',
       group: 'GridForge',
       area: 'canvas',
       rect: { x: 0, y: 0, w: 1080, h: 1080 },

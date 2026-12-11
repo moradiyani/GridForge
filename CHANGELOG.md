@@ -35,20 +35,23 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- **UI matched to the dark glass dashboard reference**: near-black surfaces,
-  hairline borders, tightened metrics (38 px card headers, 28 px inputs, 46 px
-  icon tiles), circular icon chips, and an indigo primary with a green
-  secondary. Navigation is a flat tab row with a white circular icon for the
-  active tab; preview and sections sit in dark glass cards.
+- **UI rebuilt on the MORADIYANI brand tokens**
+  (`brand.moradiyani.me/tokens`): Obsidian ground `#0B0B0B`, Carbon/Graphite
+  surfaces, `#242424` hairlines, Matte Silver supporting ink, and Acid Volt
+  `#D0FE17` used strictly as a 2% signal — primary CTA, active tab underline,
+  focus rings and active dots. Concentric radii 4 / 8 / 14 / 22 / pill.
+- **Type**: Outfit (display, uppercase tracked logotype), Inter (UI), JetBrains
+  Mono (metrics, chips, section labels, tabular numerals). All three ship with
+  the plugin as OFL webfonts with system fallbacks.
+- **Liquid Glass is limited to floating chrome** (header, footer, status pill)
+  as the brand material rules require; content cards stay flat Graphite.
+- **Spotlight** is a quiet neutral glow that follows the pointer (brand pattern
+  06) with a plain silver hover hairline — no rainbow edge.
 - **Viewport preview**: framed stage with a measure grid, floating artboard and
-  a plain white rim. Transparent documents render as a dark hatch, and the
-  Photoshop default background is Dark so the panel opens on artwork.
-- **Spotlight interaction**: a small, neutral cursor-following highlight on
-  tabs, cards, icon tiles, chips, buttons and presets; hovered surfaces show a
-  simple white hairline. The rainbow edge treatment was removed.
-- Sliders use a 4 px track, indigo fill and a 12 px white thumb.
-- The default artwork palette is now indigo/violet so the panel and the
-  generated composition share one accent.
+  a 1px silver rim; transparent documents render as a dark hatch.
+- Sliders use a 3px track, Acid Volt fill and a 12px Alabaster thumb.
+- Default artwork palette and swatches now come from the brand ramps
+  (volt + neutral).
 - Added `js/fx.js` (shared pointer feedback) and `tools/sync-ae-styles.js` so
   the After Effects stylesheet is generated from the same base theme.
 

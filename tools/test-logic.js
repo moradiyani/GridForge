@@ -168,7 +168,7 @@ console.log('\nBackground handling:');
   st.output.target = 'new';
   st.output.bg = 'dark';
   let plan = GF.Plan.build(st, 1080, 1080);
-  check(plan.bg === 'dark' && plan.bgColor === '#0E1014', 'new doc keeps the dark background');
+  check(plan.bg === 'dark' && plan.bgColor === '#0B0B0B', 'new doc keeps the brand dark background');
 
   st.output.target = 'current';
   plan = GF.Plan.build(st, 1080, 1080);

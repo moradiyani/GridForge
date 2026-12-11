@@ -28,7 +28,7 @@ const OUTPUT_FILE = path.join(OUTPUT_DIR, `GridForge-${VERSION}.ccx`);
 const REQUIRED_FILES = ["manifest.json", "index.html", "styles.css", "main.js", "LICENSE"];
 
 /** Directories copied recursively (all files inside are plugin runtime files). */
-const RUNTIME_DIRS = ["js", "icons"];
+const RUNTIME_DIRS = ["js", "icons", "fonts"];
 
 /** Files and directories that must never end up inside the package. */
 const EXCLUDED_PATTERNS = [

@@ -24,7 +24,7 @@ Tested against **Adobe Photoshop Beta 28.2** (2027) and **After Effects Beta 27.
 | --- | --- | --- |
 | <img src="docs/screenshots/layout.png" width="100%"> | <img src="docs/screenshots/shape.png" width="100%"> | <img src="docs/screenshots/output.png" width="100%"> |
 
-The panel follows a dark glass dashboard language: near-black surfaces, hairline borders, circulated icon chips, an indigo primary with a green secondary, compact pill controls and a framed live preview. Interactive surfaces get a small cursor-following spotlight and a plain white hairline on hover. The screenshots show the panel at 380 px wide; it can be docked or floated and scales between 300 × 400 and 2000 × 2000.
+The panel is built on the MORADIYANI brand system: Obsidian `#0B0B0B` ground, Carbon/Graphite surfaces, silver hairlines, and a strict 2% Acid Volt signal used only for the primary action, the active tab underline, focus rings and active dots. Outfit, Inter and JetBrains Mono ship with the plugin. The screenshots show the panel at 380 px wide; it can be docked or floated and scales between 300 × 400 and 2000 × 2000.
 
 ---
 
